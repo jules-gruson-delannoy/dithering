@@ -67,10 +67,14 @@ fn bayer(img: &DynamicImage, ordre: u32, low: Rgba<u8>, high: Rgba<u8>) -> Dynam
 //TP partie 2
 //Palette de couleurs
 fn distance_rgb(c1: Rgb<u8>, c2: Rgb<u8>) -> f32 {
-    let dr = (c1[0] as f32 - c2[0] as f32).powi(2);
-    let dg = (c1[1] as f32 - c2[1] as f32).powi(2);
-    let db = (c1[2] as f32 - c2[2] as f32).powi(2);
-    (dr + dg + db).sqrt()
+    let mut sum = 0.0;
+    
+    for i in 0..3 {
+        let diff = c1[i] as f32 - c2[i] as f32;
+        sum += diff * diff;
+    }
+    
+    sum.sqrt()
 }
 
 fn trouver_plus_proche(pixel: Rgb<u8>, palette: &[Rgb<u8>]) -> Rgb<u8> {
@@ -99,6 +103,7 @@ fn generer_palette(img: &DynamicImage, palette: &[Rgb<u8>]) -> RgbImage {
 }
 
 //Diffusion d'erreur
+//commencer mais pas fini
 fn diffuser_erreur(img: &mut RgbImage, x: u32, y: u32, erreur: [f32; 3], coeff: f32) {
     let (width, height) = img.dimensions();
     if x < width && y < height {
